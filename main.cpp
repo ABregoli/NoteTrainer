@@ -6,6 +6,7 @@
 #include <FL/Fl_Button.H>
 #include <FL/Fl_Choice.H>
 #include <FL/Fl_Double_Window.H>
+#include <format>
 
 class MainWindow : public Fl_Double_Window {
 public:
@@ -19,7 +20,8 @@ public:
         auto* btn = new Fl_Button(230, 10, 150, 30, "Nuovo esercizio");
         btn->callback([](Fl_Widget*, void* p) { static_cast<MainWindow*>(p)->restart(); }, this);
 
-        score_ = new Fl_Box(690, 10, 200, 30);
+        score_ = new Fl_Box(690, 5, 200, 30);
+        m_tempo = new Fl_Box(690, 20, 200, 30);
 
         static const int cols[] = {40, 90, 0};
         table_ = new Fl_Browser(10, 50, 220, 450);
@@ -71,16 +73,21 @@ private:
         if (!ex_.finished()) table_->select(ex_.current() + 2);   // riga 1 = intestazione
         std::string s = "Punti: " + std::to_string(ex_.score()) + " / " + std::to_string(v.size());
         score_->copy_label(s.c_str());
+		//s = "Tempo medio di risposta: " + std::to_string((float)ex_.tempoMedioRisposta() / 1000.0) + " sec";
+        s = "Tempo medio di risposta: " + std::format("{:.2f}", ((float)ex_.tempoMedioRisposta() / 1000.0)) + " sec";
+        m_tempo->copy_label(s.c_str());
     }
 
     Exercise ex_;
     Fl_Choice* clef_;
-    Fl_Box *score_, *msg_;
+    Fl_Box *score_, *msg_, *m_tempo;
     Fl_Browser* table_;
     StaffWidget* staff_;
 };
 
 int main(int argc, char** argv) {
+    Fl::scheme("AB_Modern");
+    
     MainWindow win;
     win.show(argc, argv);
     return Fl::run();

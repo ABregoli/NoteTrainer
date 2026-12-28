@@ -48,12 +48,16 @@ void StaffWidget::draw() {
             x() + 20, y() + 28);
 
     int cx = x() + w() / 2;
+
+    if (hover_) {
+        drawNote(*hover_, cx, fl_rgb_color(170, 170, 170));   // anteprima
+    }
+
     if (placed_) {
         bool ok = *placed_ == *correct_;
         drawNote(*placed_, cx, ok ? FL_DARK_GREEN : FL_RED);
         if (!ok) drawNote(*correct_, cx + 80, FL_DARK_GREEN);
-    } else if (hover_) {
-        drawNote(*hover_, cx, fl_rgb_color(170, 170, 170));   // anteprima
-    }
+    } 
+
     fl_pop_clip();
 }

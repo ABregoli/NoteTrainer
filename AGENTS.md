@@ -1,0 +1,12 @@
+## Stile C++
+- Prima le variabili membro private, poi quelle pubbliche, poi i metodi privati, poi quelli pubblici.
+- Le strutture vanno istanziate con typedef struct NomeStruttura { ... } NomeStruttura;
+- Nelle funzioni if, else, while, for, switch, case, default, try, catch, throw vanno sempre messi tra parentesi graffe {} anche se contengono una sola istruzione.
+- Le parentesi graffe di apertura vanno sempre messe su una nuova riga della dichiarazione della funzione o del costrutto di controllo come quelle di chiusura.
+- Le parentesi tonde vanno sempre attaccate al nome della funzione o del costrutto di controllo senza spazi.
+- Le parentesi quadre vanno sempre attaccate al nome dell'array senza spazi.
+- commenta sempre le funzioni e le strutture con la sintassi doxygen.
+- il nome delle variabili membro di una classe deve sempre essere preceduto da "m_".
+- quando utilizzi la libreria FLTK, genera sempre il file fl per la grafica del progetto.
+- i metodi all'interno di una classe devono partire dall'inizio della riga e non devono essere indentati.
+- le variabili membro di una classe non devono partire dall'inizio della riga e devono essere indentate.

@@ -15,5 +15,19 @@
     <Filter Include="Source Files">
       <UniqueIdentifier>{4F1746BB-BD27-3DFD-9436-4767F80E3E2B}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Header File">
+      <UniqueIdentifier>{e65e8124-76d0-4053-b878-b7a8a8035ac0}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Exercise.h">
+      <Filter>Header File</Filter>
+    </ClInclude>
+    <ClInclude Include="Note.h">
+      <Filter>Header File</Filter>
+    </ClInclude>
+    <ClInclude Include="StaffWidget.h">
+      <Filter>Header File</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

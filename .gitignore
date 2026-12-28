@@ -9,6 +9,19 @@
 *.user
 *.userosscache
 *.sln.docstates
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.user
+*.dir/
+Debug/
+Release/
+x64/
+
+# Temporanei
+*.log
+*.bak
+
 
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs

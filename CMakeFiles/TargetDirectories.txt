@@ -1,3 +1,4 @@
+C:/AB_Project/Software/NoteTrainer/CMakeFiles/sqlite3.dir
 C:/AB_Project/Software/NoteTrainer/CMakeFiles/NoteTrainer.dir
 C:/AB_Project/Software/NoteTrainer/CMakeFiles/ALL_BUILD.dir
 C:/AB_Project/Software/NoteTrainer/CMakeFiles/ZERO_CHECK.dir
