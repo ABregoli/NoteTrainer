@@ -4,30 +4,43 @@
 #include <algorithm>
 #include <cmath>
 
-int StaffWidget::stepFromY(int py) const {
-    int rel = (int)std::lround((bottomY() - py) * 2.0 / GAP);
-    return bottomLineStep(clef_) + std::clamp(rel, -4, 12);   // max 2 tagli addizionali
+int StaffWidget::m_stepFromY(int py) const {
+    int rel = (int)std::lround((m_bottomY() - py) * 2.0 / GAP);
+    return bottomLineStep(m_clef) + std::clamp(rel, -4, 12);   // max 2 tagli addizionali
 }
 
 int StaffWidget::handle(int event) {
     switch (event) {
-    case FL_ENTER:
-    case FL_MOVE:  hover_ = stepFromY(Fl::event_y()); redraw(); return 1;
-    case FL_LEAVE: hover_.reset(); redraw(); return 1;
-    case FL_PUSH:  if (onPlace) onPlace(stepFromY(Fl::event_y())); return 1;
-    default:       return Fl_Widget::handle(event);
+        case FL_ENTER:
+        case FL_MOVE: {
+            m_hover = m_stepFromY(Fl::event_y());
+            redraw();
+            return 1;
+        }
+        case FL_LEAVE: {
+            m_hover.reset();
+            redraw();
+            return 1;
+        }
+        case FL_PUSH: {
+            if (onPlace) onPlace(m_stepFromY(Fl::event_y()));
+            return 1;
+        }
+        default: {
+            return Fl_Widget::handle(event);
+        }
     }
 }
 
-void StaffWidget::drawNote(int step, int cx, Fl_Color color) {
-    int cy = yFromStep(step), rel = step - bottomLineStep(clef_);
+void StaffWidget::m_drawNote(int step, int cx, Fl_Color color) {
+    int cy = m_yFromStep(step), rel = step - bottomLineStep(m_clef);
     fl_color(FL_BLACK);
     for (int r = -2; r >= rel; r -= 2) {           // tagli sotto
-        int ly = yFromStep(bottomLineStep(clef_) + r);
+        int ly = m_yFromStep(bottomLineStep(m_clef) + r);
         fl_line(cx - 24, ly, cx + 24, ly);
     }
     for (int r = 10; r <= rel; r += 2) {           // tagli sopra
-        int ly = yFromStep(bottomLineStep(clef_) + r);
+        int ly = m_yFromStep(bottomLineStep(m_clef) + r);
         fl_line(cx - 24, ly, cx + 24, ly);
     }
     fl_color(color);
@@ -40,23 +53,23 @@ void StaffWidget::draw() {
 
     fl_color(FL_BLACK);
     for (int i = 0; i < 5; ++i)
-        fl_line(x() + 20, bottomY() - i * GAP, x() + w() - 20, bottomY() - i * GAP);
+        fl_line(x() + 20, m_bottomY() - i * GAP, x() + w() - 20, m_bottomY() - i * GAP);
 
     // Fase 1: chiave indicata a testo (il simbolo arriva nella fase 2)
     fl_font(FL_HELVETICA_BOLD, 16);
-    fl_draw(clef_ == Clef::Violino ? "Chiave di violino" : "Chiave di basso",
+    fl_draw(m_clef == Clef::Violino ? "Chiave di violino" : "Chiave di basso",
             x() + 20, y() + 28);
 
     int cx = x() + w() / 2;
 
-    if (hover_) {
-        drawNote(*hover_, cx, fl_rgb_color(170, 170, 170));   // anteprima
+    if (m_hover) {
+        m_drawNote(*m_hover, cx, fl_rgb_color(170, 170, 170));   // anteprima
     }
 
-    if (placed_) {
-        bool ok = *placed_ == *correct_;
-        drawNote(*placed_, cx, ok ? FL_DARK_GREEN : FL_RED);
-        if (!ok) drawNote(*correct_, cx + 80, FL_DARK_GREEN);
+    if (m_placed) {
+        bool ok = *m_placed == *m_correct;
+        m_drawNote(*m_placed, cx, ok ? FL_DARK_GREEN : FL_RED);
+        if (!ok) m_drawNote(*m_correct, cx + 80, FL_DARK_GREEN);
     } 
 
     fl_pop_clip();
